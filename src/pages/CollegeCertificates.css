@@ -1,0 +1,310 @@
+
+.college-certificate-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.college-certificate-stats > div {
+  background: #100d19;
+  border: 1px solid #292238;
+  border-radius: 15px;
+  padding: 21px;
+}
+
+.college-certificate-stats span {
+  color: #aaa1bd;
+  font-size: 12px;
+}
+
+.college-certificate-stats h2 {
+  color: #fff;
+  font-size: 27px;
+  margin: 10px 0 0;
+}
+
+.college-certificate-panel {
+  background: #100d19;
+  border: 1px solid #292238;
+  border-radius: 17px;
+  padding: 24px;
+}
+
+.college-certificate-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.college-certificate-heading h2 {
+  color: #fff;
+  font-size: 20px;
+  margin: 0 0 7px;
+}
+
+.college-certificate-heading p {
+  color: #aaa1bd;
+  font-size: 13px;
+  margin: 0;
+}
+
+.college-certificate-heading > span {
+  color: #c8a7ff;
+  background: #241735;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.college-certificate-filters {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.college-certificate-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0b0813;
+  border: 1px solid #30283e;
+  border-radius: 10px;
+  padding: 0 14px;
+  color: #a99bbd;
+}
+
+.college-certificate-search input {
+  width: 100%;
+  padding: 13px 0;
+  color: white;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+}
+
+.college-certificate-search input::placeholder {
+  color: #81788f;
+}
+
+.college-certificate-filters select {
+  min-width: 155px;
+  background: #0b0813;
+  color: #e9e2f3;
+  border: 1px solid #30283e;
+  border-radius: 10px;
+  padding: 0 13px;
+  outline: none;
+}
+
+.college-certificate-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.college-certificate-card {
+  background: #0c0914;
+  border: 1px solid #30283e;
+  border-radius: 14px;
+  padding: 19px;
+  min-width: 0;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.college-certificate-card:hover {
+  border-color: #8054bb;
+  transform: translateY(-2px);
+}
+
+.college-certificate-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.college-certificate-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #c8a7ff;
+  background: #241735;
+  border-radius: 12px;
+}
+
+.college-certificate-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.college-certificate-status.verified {
+  background: #173529;
+  color: #83dfaa;
+}
+
+.college-certificate-status.pending {
+  background: #382d19;
+  color: #f3ca79;
+}
+
+.college-certificate-status.rejected {
+  background: #3b2028;
+  color: #ff9ba9;
+}
+
+.college-certificate-card h3 {
+  color: #fff;
+  font-size: 17px;
+  margin: 0 0 7px;
+}
+
+.college-certificate-issuer {
+  color: #aaa1bd;
+  font-size: 12px;
+  margin: 0 0 17px;
+}
+
+.college-certificate-student {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-top: 1px solid #292238;
+  border-bottom: 1px solid #292238;
+}
+
+.college-certificate-avatar {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #34224d;
+  color: #e0caff;
+  font-weight: 700;
+}
+
+.college-certificate-student strong,
+.college-certificate-student span {
+  display: block;
+}
+
+.college-certificate-student strong {
+  color: #eee8f7;
+  font-size: 13px;
+}
+
+.college-certificate-student span {
+  color: #968ba7;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.college-certificate-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding: 15px 0;
+}
+
+.college-certificate-details span {
+  color: #968ba7;
+  font-size: 11px;
+}
+
+.college-certificate-details strong {
+  color: #e6deef;
+  font-size: 12px;
+  text-align: right;
+}
+
+.college-certificate-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #292238;
+  padding-top: 13px;
+}
+
+.college-certificate-actions a,
+.college-certificate-actions > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.college-certificate-actions a {
+  color: #c7a4ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.college-certificate-actions a:hover {
+  color: #fff;
+}
+
+.college-certificate-actions > span {
+  color: #91879f;
+}
+
+.college-certificate-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #aaa1bd;
+  padding: 40px 15px;
+}
+
+.college-certificate-demo-note {
+  color: #857b92;
+  font-size: 11px;
+  margin: 20px 0 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .college-certificate-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .college-certificate-list {
+    grid-template-columns: 1fr;
+  }
+
+  .college-certificate-filters {
+    flex-direction: column;
+  }
+
+  .college-certificate-filters select {
+    min-height: 43px;
+  }
+
+  .college-certificate-panel {
+    padding: 16px;
+  }
+
+  .college-certificate-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 450px) {
+  .college-certificate-stats {
+    grid-template-columns: 1fr;
+  }
+}
+.college-certificate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}.college-certificate-card{border:1px solid #e5e7eb;border-radius:14px;padding:18px;background:#fff}.college-certificate-card h3{margin:12px 0}.college-certificate-card p{color:#64748b;line-height:1.5}.college-certificate-card span{display:inline-flex;align-items:center;gap:6px;text-transform:capitalize;font-weight:700;color:#475569}

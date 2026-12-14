@@ -1,0 +1,201 @@
+skill_id,skill_name,category,subcategory,description,skill_type
+SK001,Python,Programming Languages,General Purpose,"Write scripts, automation and software using Python.",Technical
+SK002,Java,Programming Languages,General Purpose,Develop object-oriented applications using Java.,Technical
+SK003,C,Programming Languages,Systems,Implement procedural programs and low-level operations.,Technical
+SK004,C++,Programming Languages,Systems,Build performance-oriented applications using C++.,Technical
+SK005,JavaScript,Programming Languages,Scripting,Implement interactive and event-driven applications.,Technical
+SK006,TypeScript,Programming Languages,Scripting,Develop JavaScript applications with static type checking.,Technical
+SK007,C#,Programming Languages,General Purpose,Build applications using the .NET ecosystem.,Technical
+SK008,Go,Programming Languages,General Purpose,Develop concurrent services and command-line tools.,Technical
+SK009,Rust,Programming Languages,Systems,Build memory-safe systems software.,Technical
+SK010,Kotlin,Programming Languages,General Purpose,Develop JVM and Android applications.,Technical
+SK011,Swift,Programming Languages,General Purpose,Develop applications for Apple platforms.,Technical
+SK012,PHP,Programming Languages,Scripting,Implement server-side web application logic.,Technical
+SK013,Ruby,Programming Languages,Scripting,Develop applications and automation scripts.,Technical
+SK014,R,Programming Languages,Statistical Computing,Perform statistical computing and analysis.,Technical
+SK015,MATLAB,Programming Languages,Numerical Computing,Implement numerical algorithms and simulations.,Technical
+SK016,HTML,Web Development,Frontend,Structure web pages using semantic markup.,Technical
+SK017,CSS,Web Development,Frontend,Style web pages and control layouts.,Technical
+SK018,React.js,Web Development,Frontend,Build component-based user interfaces.,Technical
+SK019,Vue.js,Web Development,Frontend,Build reactive web interfaces.,Technical
+SK020,Angular,Web Development,Frontend,Develop structured single-page applications.,Technical
+SK021,Next.js,Web Development,Frontend,Build React applications with routing and server rendering.,Technical
+SK022,Tailwind CSS,Web Development,Frontend,Style interfaces using utility classes.,Technical
+SK023,Bootstrap,Web Development,Frontend,Build responsive layouts with reusable components.,Technical
+SK024,Responsive Web Design,Web Development,Frontend,Adapt layouts to different screen sizes.,Technical
+SK025,Web Accessibility,Web Development,Frontend,Make web interfaces usable by people with disabilities.,Technical
+SK026,Node.js,Web Development,Backend,Execute JavaScript in server-side environments.,Technical
+SK027,Express.js,Web Development,Backend,Build HTTP services using Node.js.,Technical
+SK028,FastAPI,Web Development,Backend,Develop Python APIs with typed request validation.,Technical
+SK029,Django,Web Development,Backend,Build database-backed Python web applications.,Technical
+SK030,Flask,Web Development,Backend,Develop lightweight Python web services.,Technical
+SK031,REST API Development,Web Development,Backend,Design resource-oriented HTTP interfaces.,Technical
+SK032,GraphQL,Web Development,API,Define schemas and query application data.,Technical
+SK033,WebSockets,Web Development,API,Implement persistent bidirectional communication.,Technical
+SK034,Vite,Web Development,Build Tools,Configure frontend development and build workflows.,Technical
+SK035,HTTP Fundamentals,Web Development,Web Protocols,"Understand HTTP methods, headers and status codes.",Technical
+SK036,Supervised Learning,AI & Machine Learning,Machine Learning,Train models using labeled examples.,Technical
+SK037,Unsupervised Learning,AI & Machine Learning,Machine Learning,Discover patterns in unlabeled data.,Technical
+SK038,Regression,AI & Machine Learning,Machine Learning,Estimate continuous target values.,Technical
+SK039,Classification,AI & Machine Learning,Machine Learning,Predict discrete target categories.,Technical
+SK040,Clustering,AI & Machine Learning,Machine Learning,Group observations by similarity.,Technical
+SK041,Feature Engineering,AI & Machine Learning,Machine Learning,Construct informative model input features.,Technical
+SK042,Model Evaluation,AI & Machine Learning,Machine Learning,Assess model performance using appropriate metrics.,Technical
+SK043,Cross-Validation,AI & Machine Learning,Machine Learning,Estimate generalization using repeated data splits.,Technical
+SK044,Hyperparameter Tuning,AI & Machine Learning,Machine Learning,Select model configuration using validation results.,Technical
+SK045,Scikit-learn,AI & Machine Learning,ML Frameworks,Build machine learning pipelines in Python.,Technical
+SK046,TensorFlow,AI & Machine Learning,Deep Learning,Develop and train neural network models.,Technical
+SK047,PyTorch,AI & Machine Learning,Deep Learning,Implement differentiable models and training loops.,Technical
+SK048,Neural Networks,AI & Machine Learning,Deep Learning,Construct layered models that learn representations.,Technical
+SK049,Convolutional Neural Networks,AI & Machine Learning,Deep Learning,Learn spatial features using convolution operations.,Technical
+SK050,Natural Language Processing,AI & Machine Learning,Language AI,Process and analyze human language computationally.,Technical
+SK051,Computer Vision,AI & Machine Learning,Vision AI,Extract information from images and video.,Technical
+SK052,Transformers,AI & Machine Learning,Deep Learning,Build or use attention-based neural architectures.,Technical
+SK053,Prompt Engineering,AI & Machine Learning,Generative AI,Design and evaluate instructions for generative models.,Technical
+SK054,Retrieval-Augmented Generation,AI & Machine Learning,Generative AI,Ground generated responses in retrieved information.,Technical
+SK055,Model Deployment,AI & Machine Learning,MLOps,Package trained models for inference in applications.,Technical
+SK056,Pandas,Data Science & Analytics,Data Processing,Manipulate tabular data using DataFrames.,Technical
+SK057,NumPy,Data Science & Analytics,Numerical Computing,Perform array-based numerical operations.,Technical
+SK058,Microsoft Excel,Data Science & Analytics,Spreadsheets,Analyze data using formulas and pivot tables.,Technical
+SK059,Data Cleaning,Data Science & Analytics,Data Processing,Detect and correct inconsistent or missing data.,Technical
+SK060,Exploratory Data Analysis,Data Science & Analytics,Analytics,Investigate distributions and relationships in data.,Technical
+SK061,Statistics,Data Science & Analytics,Mathematics,Summarize data and make statistical inferences.,Technical
+SK062,Probability,Data Science & Analytics,Mathematics,Model uncertainty and random events.,Technical
+SK063,Hypothesis Testing,Data Science & Analytics,Statistics,Evaluate statistical claims using sample evidence.,Technical
+SK064,Data Visualization,Data Science & Analytics,Visualization,Communicate patterns through appropriate charts.,Technical
+SK065,Matplotlib,Data Science & Analytics,Visualization,Create plots using Python.,Technical
+SK066,Seaborn,Data Science & Analytics,Visualization,Create statistical visualizations in Python.,Technical
+SK067,Power BI,Data Science & Analytics,Business Intelligence,Build interactive reports and analytical dashboards.,Technical
+SK068,Tableau,Data Science & Analytics,Business Intelligence,Explore data and create visual dashboards.,Technical
+SK069,ETL,Data Science & Analytics,Data Engineering,"Extract, transform and load data between systems.",Technical
+SK070,Apache Spark,Data Science & Analytics,Data Engineering,Process large datasets using distributed computation.,Technical
+SK071,SQL,Database Management,Query Languages,Query and modify relational database records.,Technical
+SK072,PostgreSQL,Database Management,Relational Databases,Manage relational data using PostgreSQL.,Technical
+SK073,MySQL,Database Management,Relational Databases,Develop and query MySQL databases.,Technical
+SK074,SQLite,Database Management,Relational Databases,Manage embedded relational databases.,Technical
+SK075,MongoDB,Database Management,NoSQL,Store and query document-oriented data.,Technical
+SK076,Redis,Database Management,NoSQL,Use in-memory data structures and caching.,Technical
+SK077,Database Design,Database Management,Data Modeling,"Design tables, relationships and constraints.",Technical
+SK078,Database Normalization,Database Management,Data Modeling,Reduce redundancy through relational decomposition.,Technical
+SK079,Database Indexing,Database Management,Performance,Use indexes to improve query performance.,Technical
+SK080,Database Transactions,Database Management,Reliability,Maintain consistency across grouped database operations.,Technical
+SK081,Linux,Cloud & DevOps,Operating Systems,Operate Linux systems and command-line utilities.,Technical
+SK082,Bash,Cloud & DevOps,Automation,Write shell scripts for repetitive tasks.,Technical
+SK083,Docker,Cloud & DevOps,Containers,Package applications into reproducible containers.,Technical
+SK084,Kubernetes,Cloud & DevOps,Orchestration,Manage containerized workloads and services.,Technical
+SK085,GitHub Actions,Cloud & DevOps,CI/CD,Automate repository workflows and build pipelines.,Technical
+SK086,Jenkins,Cloud & DevOps,CI/CD,Configure automated build and delivery pipelines.,Technical
+SK087,CI/CD,Cloud & DevOps,Automation,Automate software integration and delivery practices.,Technical
+SK088,AWS,Cloud & DevOps,Cloud Platforms,Use Amazon cloud computing services.,Technical
+SK089,Microsoft Azure,Cloud & DevOps,Cloud Platforms,Use Microsoft cloud computing services.,Technical
+SK090,Google Cloud,Cloud & DevOps,Cloud Platforms,Use Google cloud computing services.,Technical
+SK091,Terraform,Cloud & DevOps,Infrastructure,Define infrastructure using declarative configuration.,Technical
+SK092,Ansible,Cloud & DevOps,Infrastructure,Automate system configuration and provisioning.,Technical
+SK093,Nginx,Cloud & DevOps,Networking,Configure web serving and reverse proxying.,Technical
+SK094,Prometheus,Cloud & DevOps,Monitoring,Collect and query operational metrics.,Technical
+SK095,Grafana,Cloud & DevOps,Monitoring,Visualize operational metrics and dashboards.,Technical
+SK096,Network Security,Cybersecurity,Defensive Security,Protect network communications and services.,Technical
+SK097,Cryptography,Cybersecurity,Data Protection,Apply encryption and integrity protection concepts.,Technical
+SK098,Identity and Access Management,Cybersecurity,Access Control,"Manage identities, permissions and access policies.",Technical
+SK099,Secure Coding,Cybersecurity,Application Security,Develop software that mitigates common vulnerabilities.,Technical
+SK100,Vulnerability Assessment,Cybersecurity,Security Assessment,Identify and prioritize security weaknesses.,Technical
+SK101,Penetration Testing,Cybersecurity,Security Assessment,Evaluate security through authorized testing.,Technical
+SK102,Incident Response,Cybersecurity,Defensive Security,Investigate and contain security incidents.,Technical
+SK103,Security Monitoring,Cybersecurity,Defensive Security,Analyze security events for suspicious activity.,Technical
+SK104,Threat Modeling,Cybersecurity,Risk Analysis,Identify threats and appropriate mitigations.,Technical
+SK105,Digital Forensics,Cybersecurity,Investigation,Preserve and analyze digital evidence.,Technical
+SK106,Figma,UI/UX Design,Design Tools,Create interface designs and collaborative prototypes.,Technical
+SK107,Adobe XD,UI/UX Design,Design Tools,Create interface mockups and prototypes.,Technical
+SK108,Canva,UI/UX Design,Design Tools,Create visual communication assets.,Technical
+SK109,Wireframing,UI/UX Design,Interface Design,Sketch interface structure and layout.,Technical
+SK110,Prototyping,UI/UX Design,Interaction Design,Create interactive representations of proposed interfaces.,Technical
+SK111,User Research,UI/UX Design,Research,Investigate user needs and behaviors.,Technical
+SK112,Usability Testing,UI/UX Design,Research,Evaluate interfaces through observed user tasks.,Technical
+SK113,Information Architecture,UI/UX Design,Interface Design,Organize content and navigation logically.,Technical
+SK114,Visual Design,UI/UX Design,Interface Design,"Apply typography, color and composition principles.",Technical
+SK115,Design Systems,UI/UX Design,Interface Design,Maintain reusable interface components and standards.,Technical
+SK116,Git,Software Engineering,Version Control,Track source changes and manage branches.,Technical
+SK117,GitHub,Software Engineering,Collaboration Tools,Collaborate on repositories and review changes.,Technical
+SK118,Object-Oriented Programming,Software Engineering,Programming Paradigms,Organize software using objects and abstractions.,Technical
+SK119,Software Architecture,Software Engineering,Design,Define system components and their interactions.,Technical
+SK120,Design Patterns,Software Engineering,Design,Apply reusable approaches to software design problems.,Technical
+SK121,Unit Testing,Software Engineering,Testing,Verify isolated software components.,Technical
+SK122,Integration Testing,Software Engineering,Testing,Verify interactions between software components.,Technical
+SK123,API Testing,Software Engineering,Testing,"Check API behavior, validation and responses.",Technical
+SK124,Debugging,Software Engineering,Development,Locate and correct software defects.,Technical
+SK125,Agile Development,Software Engineering,Process,Deliver software iteratively with feedback.,Technical
+SK126,Data Structures,Computer Science Fundamentals,Algorithms,Organize data for efficient access and modification.,Technical
+SK127,Algorithms,Computer Science Fundamentals,Algorithms,Design step-by-step computational solutions.,Technical
+SK128,Time and Space Complexity,Computer Science Fundamentals,Algorithms,Analyze computational resource requirements.,Technical
+SK129,Operating Systems,Computer Science Fundamentals,Systems,"Understand process, memory and resource management.",Technical
+SK130,Computer Networks,Computer Science Fundamentals,Networking,Understand network communication and protocols.,Technical
+SK131,Computer Architecture,Computer Science Fundamentals,Systems,"Understand processor, memory and hardware organization.",Technical
+SK132,Discrete Mathematics,Computer Science Fundamentals,Mathematics,"Apply logic, sets and combinatorial reasoning.",Technical
+SK133,Linear Algebra,Computer Science Fundamentals,Mathematics,"Work with vectors, matrices and linear transformations.",Technical
+SK134,Calculus,Computer Science Fundamentals,Mathematics,Analyze rates of change and accumulation.,Technical
+SK135,Concurrency,Computer Science Fundamentals,Systems,Coordinate tasks that execute with overlapping progress.,Technical
+SK136,Communication,Soft Skills,Interpersonal,Convey information clearly to different audiences.,Soft
+SK137,Teamwork,Soft Skills,Interpersonal,Collaborate effectively toward shared objectives.,Soft
+SK138,Leadership,Soft Skills,Interpersonal,Guide and support a team toward its goals.,Soft
+SK139,Problem Solving,Soft Skills,Cognitive,Identify problems and evaluate practical solutions.,Soft
+SK140,Critical Thinking,Soft Skills,Cognitive,Assess evidence and reason about conclusions.,Soft
+SK141,Time Management,Soft Skills,Self Management,Prioritize tasks and manage available time.,Soft
+SK142,Adaptability,Soft Skills,Self Management,Adjust effectively to changing requirements.,Soft
+SK143,Creativity,Soft Skills,Cognitive,Generate useful and original ideas.,Soft
+SK144,Presentation Skills,Soft Skills,Communication,Present information clearly to an audience.,Soft
+SK145,Active Listening,Soft Skills,Communication,Understand and respond thoughtfully to others.,Soft
+SK146,Conflict Resolution,Soft Skills,Interpersonal,Address disagreements constructively.,Soft
+SK147,Decision Making,Soft Skills,Cognitive,Compare alternatives and choose appropriate actions.,Soft
+SK148,Attention to Detail,Soft Skills,Self Management,Identify errors and maintain accuracy.,Soft
+SK149,Emotional Intelligence,Soft Skills,Interpersonal,Recognize and manage emotions in interactions.,Soft
+SK150,Continuous Learning,Soft Skills,Self Management,Develop knowledge and skills through ongoing practice.,Soft
+SK151,Android Development,Mobile Development,Mobile Platforms,Develop native applications for Android devices.,Technical
+SK152,iOS Development,Mobile Development,Mobile Platforms,Develop native applications for Apple mobile devices.,Technical
+SK153,Flutter,Mobile Development,Cross-Platform Development,Build cross-platform applications using Dart and Flutter.,Technical
+SK154,React Native,Mobile Development,Cross-Platform Development,Develop mobile applications using React and JavaScript.,Technical
+SK155,Mobile UI Design,Mobile Development,Interface Design,Design accessible and responsive mobile application interfaces.,Technical
+SK156,Unity,Game Development,Game Engines,Develop interactive games using the Unity game engine.,Technical
+SK157,Unreal Engine,Game Development,Game Engines,Develop interactive games and simulations using Unreal Engine.,Technical
+SK158,Game Physics,Game Development,Game Programming,"Implement movement, collisions and physical simulations in games.",Technical
+SK159,Game Mechanics,Game Development,Game Design,Design and implement rules and interactive gameplay systems.,Technical
+SK160,3D Mathematics,Game Development,Game Mathematics,"Apply vectors, matrices and transformations in three-dimensional environments.",Technical
+SK161,Embedded C,Embedded Systems,Embedded Programming,Develop low-level embedded applications using C.,Technical
+SK162,Firmware Development,Embedded Systems,Embedded Software,Develop software that controls hardware devices.,Technical
+SK163,Microcontrollers,Embedded Systems,Hardware Systems,Program and configure microcontroller-based systems.,Technical
+SK164,RTOS,Embedded Systems,Real-Time Systems,Develop applications using real-time operating systems.,Technical
+SK165,Hardware Interfacing,Embedded Systems,Hardware Communication,"Connect software with sensors, actuators and hardware peripherals.",Technical
+SK166,MLOps,AI & Machine Learning,Machine Learning Operations,"Manage machine learning pipelines, deployment, monitoring and model lifecycle.",Technical
+SK167,OpenCV,AI & Machine Learning,Computer Vision,Process images and videos using computer vision libraries.,Technical
+SK168,Hugging Face,AI & Machine Learning,AI Frameworks,Use pretrained models and libraries for artificial intelligence applications.,Technical
+SK169,Transfer Learning,AI & Machine Learning,Deep Learning,Adapt pretrained models to new tasks and datasets.,Technical
+SK170,Model Optimization,AI & Machine Learning,Machine Learning,"Improve model efficiency, inference speed and resource usage.",Technical
+SK171,Selenium,Software Testing,Test Automation,Automate browser-based application testing.,Technical
+SK172,Playwright,Software Testing,Test Automation,Automate end-to-end testing across web browsers.,Technical
+SK173,Pytest,Software Testing,Testing Frameworks,Develop and execute automated Python tests.,Technical
+SK174,Test Case Design,Software Testing,Manual Testing,Design structured test cases to verify software requirements.,Technical
+SK175,Regression Testing,Software Testing,Software Quality,Verify that software changes do not break existing functionality.,Technical
+SK176,Performance Testing,Software Testing,Software Quality,"Evaluate application responsiveness, scalability and stability.",Technical
+SK177,Wireshark,Cybersecurity,Network Analysis,Capture and analyze network traffic for authorized troubleshooting and security analysis.,Technical
+SK178,Nmap,Cybersecurity,Network Assessment,Discover and assess network services within authorized environments.,Technical
+SK179,Burp Suite,Cybersecurity,Application Security,Evaluate web application security in authorized testing environments.,Technical
+SK180,SIEM,Cybersecurity,Security Monitoring,Collect and analyze security events using security information and event management systems.,Technical
+SK181,OWASP Top 10,Cybersecurity,Application Security,Understand common web application security risks and mitigation practices.,Technical
+SK182,Cloud Architecture,Cloud & DevOps,Cloud Infrastructure,"Design scalable, reliable and secure cloud infrastructure.",Technical
+SK183,Infrastructure as Code,Cloud & DevOps,Infrastructure Automation,Define and manage infrastructure through version-controlled configuration.,Technical
+SK184,Log Management,Cloud & DevOps,Observability,"Collect, organize and analyze application and infrastructure logs.",Technical
+SK185,Disaster Recovery,Cloud & DevOps,Business Continuity,Plan and implement recovery procedures following system failures.,Technical
+SK186,Load Balancing,Cloud & DevOps,Networking,Distribute incoming workloads across multiple computing resources.,Technical
+SK187,Database Backup and Recovery,Database Management,Database Administration,Create backups and restore databases following data loss or system failures.,Technical
+SK188,Query Optimization,Database Management,Database Performance,Improve database query efficiency and execution performance.,Technical
+SK189,Stored Procedures,Database Management,Database Programming,Develop reusable database routines for processing and managing data.,Technical
+SK190,Database Replication,Database Management,Database Reliability,Maintain synchronized copies of database information across systems.,Technical
+SK191,Apache Kafka,Data Science & Analytics,Data Engineering,Build event-streaming and real-time data processing pipelines.,Technical
+SK192,Apache Airflow,Data Science & Analytics,Data Engineering,"Schedule, orchestrate and monitor data processing workflows.",Technical
+SK193,Data Warehousing,Data Science & Analytics,Data Engineering,Design centralized analytical data storage systems.,Technical
+SK194,Data Modeling,Data Science & Analytics,Data Engineering,"Represent data entities, attributes and relationships for analytical systems.",Technical
+SK195,Data Governance,Data Science & Analytics,Data Management,"Establish policies and processes for data quality, ownership and responsible usage.",Technical
+SK196,Requirements Gathering,Business Analysis,Requirements Engineering,Identify and document business and user requirements.,Technical
+SK197,Business Process Modeling,Business Analysis,Process Analysis,Represent and analyze organizational workflows.,Technical
+SK198,Stakeholder Management,Business Analysis,Business Communication,Coordinate stakeholder expectations and project requirements.,Technical
+SK199,Requirements Documentation,Business Analysis,Business Documentation,Prepare structured documentation of functional and business requirements.,Technical
+SK200,KPI Analysis,Business Analysis,Business Analytics,Evaluate key performance indicators to measure business outcomes.,Technical

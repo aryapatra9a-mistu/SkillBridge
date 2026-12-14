@@ -1,0 +1,370 @@
+
+.college-verification-active {
+  background: #241735;
+  color: #ffffff !important;
+  border-radius: 10px;
+}
+
+.college-verification-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.college-verification-stats > div {
+  background: #100d19;
+  border: 1px solid #292238;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.college-verification-stat-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  margin-bottom: 13px;
+}
+
+.pending-icon {
+  color: #f3ca79;
+  background: #382d19;
+}
+
+.approved-icon {
+  color: #83dfaa;
+  background: #173529;
+}
+
+.rejected-icon {
+  color: #ff9ba9;
+  background: #3b2028;
+}
+
+.total-icon {
+  color: #c8a7ff;
+  background: #241735;
+}
+
+.college-verification-stats span {
+  color: #aaa1bd;
+  font-size: 12px;
+}
+
+.college-verification-stats h2 {
+  color: #fff;
+  font-size: 27px;
+  margin: 9px 0 0;
+}
+
+.college-verification-panel {
+  background: #100d19;
+  border: 1px solid #292238;
+  border-radius: 17px;
+  padding: 24px;
+}
+
+.college-verification-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.college-verification-heading h2 {
+  color: #fff;
+  font-size: 20px;
+  margin: 0 0 7px;
+}
+
+.college-verification-heading p {
+  color: #aaa1bd;
+  font-size: 13px;
+  margin: 0;
+}
+
+.college-verification-heading > span {
+  color: #c8a7ff;
+  background: #241735;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.college-verification-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.college-verification-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0b0813;
+  border: 1px solid #30283e;
+  border-radius: 10px;
+  padding: 0 14px;
+  color: #a99bbd;
+  min-width: 0;
+}
+
+.college-verification-search input {
+  width: 100%;
+  padding: 13px 0;
+  color: white;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+}
+
+.college-verification-search input::placeholder {
+  color: #81788f;
+}
+
+.college-verification-filters select {
+  min-width: 135px;
+  background: #0b0813;
+  color: #e9e2f3;
+  border: 1px solid #30283e;
+  border-radius: 10px;
+  padding: 0 12px;
+  outline: none;
+}
+
+.college-verification-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.college-verification-card {
+  background: #0c0914;
+  border: 1px solid #30283e;
+  border-radius: 14px;
+  padding: 19px;
+  min-width: 0;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.college-verification-card:hover {
+  border-color: #8054bb;
+  transform: translateY(-2px);
+}
+
+.college-verification-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.college-verification-document-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #c8a7ff;
+  background: #241735;
+  border-radius: 12px;
+}
+
+.college-verification-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.college-verification-status.pending {
+  background: #382d19;
+  color: #f3ca79;
+}
+
+.college-verification-status.approved {
+  background: #173529;
+  color: #83dfaa;
+}
+
+.college-verification-status.rejected {
+  background: #3b2028;
+  color: #ff9ba9;
+}
+
+.college-verification-type {
+  display: inline-block;
+  color: #c7a4ff;
+  background: #21172f;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+
+.college-verification-card h3 {
+  color: #fff;
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+
+.college-verification-student {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-top: 1px solid #292238;
+  border-bottom: 1px solid #292238;
+}
+
+.college-verification-avatar {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #34224d;
+  color: #e0caff;
+  font-weight: 700;
+}
+
+.college-verification-student strong,
+.college-verification-student span {
+  display: block;
+}
+
+.college-verification-student strong {
+  color: #eee8f7;
+  font-size: 13px;
+}
+
+.college-verification-student span {
+  color: #968ba7;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.college-verification-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #968ba7;
+  font-size: 11px;
+  padding: 13px 0;
+}
+
+.college-verification-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #292238;
+  padding-top: 13px;
+}
+
+.college-verification-actions > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c7a4ff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.college-verification-review-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.college-verification-review-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.college-verification-review-buttons button:hover {
+  opacity: 0.8;
+}
+
+.college-approve-button {
+  background: #173529;
+  color: #83dfaa;
+}
+
+.college-reject-button {
+  background: #3b2028;
+  color: #ff9ba9;
+}
+
+.college-verification-reviewed {
+  font-size: 11px;
+  color: #aaa1bd;
+}
+
+.college-verification-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #aaa1bd;
+  padding: 40px 15px;
+}
+
+.college-verification-demo-note {
+  color: #857b92;
+  font-size: 11px;
+  margin: 20px 0 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .college-verification-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .college-verification-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .college-verification-filters {
+    flex-direction: column;
+  }
+
+  .college-verification-filters select {
+    min-height: 43px;
+  }
+
+  .college-verification-panel {
+    padding: 16px;
+  }
+
+  .college-verification-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 450px) {
+  .college-verification-stats {
+    grid-template-columns: 1fr;
+  }
+}
+.college-verification-preview{margin:10px 0;padding:8px 11px;border:1px solid #7c3aed;border-radius:8px;background:transparent;color:#a78bfa;cursor:pointer}

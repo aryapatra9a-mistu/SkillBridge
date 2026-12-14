@@ -1,0 +1,251 @@
+
+.achievements-page {
+  min-height: 100vh;
+  display: flex;
+  background: #080611;
+  color: #f5f2ff;
+  font-family: inherit;
+}
+
+.achievements-sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  background: #100c1c;
+  border-right: 1px solid #292039;
+  padding: 28px 18px;
+}
+
+.achievements-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c4a5ff;
+  font-size: 22px;
+  font-weight: 750;
+  margin-bottom: 45px;
+}
+
+.achievements-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.achievements-sidebar nav a {
+  color: #aaa2bd;
+  text-decoration: none;
+  padding: 13px 15px;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.achievements-sidebar nav a:hover,
+.achievements-sidebar nav a.achievements-active {
+  color: white;
+  background: #302044;
+}
+
+.achievements-main {
+  flex: 1;
+  min-width: 0;
+  padding: 42px;
+}
+
+.achievements-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.achievements-eyebrow {
+  color: #b58aff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.achievements-header h1 {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.achievements-header p {
+  color: #aaa2bd;
+}
+
+.add-achievement-link,
+.no-achievements a {
+  background: #9b5cff;
+  color: white;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.achievement-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #130e21;
+  border: 1px solid #332448;
+  padding: 22px;
+  border-radius: 15px;
+  max-width: 320px;
+  margin-bottom: 38px;
+}
+
+.achievement-summary-icon,
+.achievement-item-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: #302044;
+  color: #c6a3ff;
+}
+
+.achievement-summary h2 {
+  font-size: 27px;
+  margin: 0;
+}
+
+.achievement-summary p {
+  color: #aaa2bd;
+  margin: 4px 0 0;
+}
+
+.achievement-display-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.achievement-display-heading h2 {
+  font-size: 21px;
+}
+
+.achievement-display-heading span {
+  color: #aaa2bd;
+  font-size: 13px;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.achievement-item {
+  background: #130e21;
+  border: 1px solid #302341;
+  border-radius: 15px;
+  padding: 22px;
+  transition: 0.2s;
+}
+
+.achievement-item:hover {
+  border-color: #9b5cff;
+  transform: translateY(-3px);
+}
+
+.achievement-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.delete-achievement {
+  background: transparent;
+  border: none;
+  color: #a99dbb;
+  cursor: pointer;
+  padding: 7px;
+}
+
+.delete-achievement:hover {
+  color: #ff7373;
+}
+
+.achievement-category {
+  display: inline-block;
+  color: #c7a5ff;
+  background: #302044;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.achievement-item h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.achievement-item > p {
+  color: #aaa2bd;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.achievement-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #aaa2bd;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.no-achievements {
+  text-align: center;
+  padding: 65px 20px;
+  border: 1px dashed #49345f;
+  border-radius: 15px;
+  color: #bca4dc;
+}
+
+.no-achievements h3 {
+  color: white;
+  margin: 18px 0 8px;
+}
+
+.no-achievements p {
+  color: #aaa2bd;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 750px) {
+  .achievements-page {
+    flex-direction: column;
+  }
+
+  .achievements-sidebar {
+    width: auto;
+    padding: 16px;
+  }
+
+  .achievements-logo {
+    margin-bottom: 18px;
+  }
+
+  .achievements-sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .achievements-main {
+    padding: 24px 17px;
+  }
+
+  .achievements-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
