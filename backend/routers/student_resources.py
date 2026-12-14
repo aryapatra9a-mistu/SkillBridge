@@ -1,3 +1,4 @@
+
 import os
 import uuid
 from datetime import date, datetime, timedelta, timezone
@@ -459,14 +460,12 @@ async def upload_certificate(
         )
 
     # Unique Cloudinary public ID.
-    # The extension is retained for raw files.
     public_id = (
         f"student_{user.id}/certificates/"
         f"{uuid.uuid4().hex}{extension}"
     )
 
     # Upload as an authenticated raw asset.
-    # This prevents public access to certificate files.
     try:
         upload_result = cloudinary.uploader.upload(
             content,
@@ -481,7 +480,29 @@ async def upload_certificate(
             public_id,
         )
 
-    except Exception:
+    except Exception as exc:
+        import traceback
+
+        print(
+            "========== CLOUDINARY UPLOAD ERROR ==========",
+            flush=True,
+        )
+        print(
+            "Error type:",
+            type(exc).__name__,
+            flush=True,
+        )
+        print(
+            "Error message:",
+            str(exc),
+            flush=True,
+        )
+        traceback.print_exc()
+        print(
+            "==============================================",
+            flush=True,
+        )
+
         raise HTTPException(
             status_code=502,
             detail="Certificate upload to cloud storage failed",
@@ -518,8 +539,13 @@ async def upload_certificate(
                 resource_type="raw",
                 type="authenticated",
             )
-        except Exception:
-            pass
+        except Exception as cleanup_exc:
+            print(
+                "Cloudinary cleanup error:",
+                type(cleanup_exc).__name__,
+                str(cleanup_exc),
+                flush=True,
+            )
 
         raise HTTPException(
             status_code=500,
@@ -583,7 +609,14 @@ def get_certificate_file(
                 expires_at=expires_at,
             )
 
-        except Exception:
+        except Exception as exc:
+            print(
+                "Cloudinary signed URL error:",
+                type(exc).__name__,
+                str(exc),
+                flush=True,
+            )
+
             raise HTTPException(
                 status_code=502,
                 detail="Could not generate secure certificate URL",
@@ -683,7 +716,14 @@ def delete_certificate(
         except HTTPException:
             raise
 
-        except Exception:
+        except Exception as exc:
+            print(
+                "Cloudinary deletion error:",
+                type(exc).__name__,
+                str(exc),
+                flush=True,
+            )
+
             raise HTTPException(
                 status_code=502,
                 detail="Cloudinary certificate deletion failed",
@@ -702,7 +742,14 @@ def delete_certificate(
             ):
                 path.unlink(missing_ok=True)
 
-        except Exception:
+        except Exception as exc:
+            print(
+                "Local certificate deletion error:",
+                type(exc).__name__,
+                str(exc),
+                flush=True,
+            )
+
             raise HTTPException(
                 status_code=500,
                 detail="Could not delete local certificate file",
