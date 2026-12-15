@@ -1,7 +1,9 @@
 
 import os
 import uuid
-from datetime import date, datetime, timezone
+import time
+import logging
+from datetime import date
 from pathlib import Path
 
 import cloudinary
@@ -36,7 +38,13 @@ from schemas.portfolio import (
 )
 
 
-router = APIRouter(prefix="/student", tags=["Student Portfolio"])
+logger = logging.getLogger(__name__)
+
+router = APIRouter(
+    prefix="/student",
+    tags=["Student Portfolio"],
+)
+
 student_user = require_roles("student")
 
 MAX_UPLOAD_BYTES = int(
@@ -52,13 +60,19 @@ UPLOAD_ROOT = Path(
 if not UPLOAD_ROOT.is_absolute():
     UPLOAD_ROOT = (BACKEND_DIR / UPLOAD_ROOT).resolve()
 
-
-# ==================================================
-# CLOUDINARY CONFIGURATION
-# ==================================================
-
 CLOUDINARY_STORAGE_PREFIX = "cloudinary://"
 
+ALLOWED_FILES = {
+    ".pdf": ("application/pdf", b"%PDF-"),
+    ".jpg": ("image/jpeg", b"\xff\xd8\xff"),
+    ".jpeg": ("image/jpeg", b"\xff\xd8\xff"),
+    ".png": ("image/png", b"\x89PNG\r\n\x1a\n"),
+}
+
+
+# ---------------------------------------------------------
+# CLOUDINARY CONFIGURATION
+# ---------------------------------------------------------
 
 def configure_cloudinary():
     cloud_name = os.getenv("CLOUDINARY_CLOUD_NAME")
@@ -66,6 +80,11 @@ def configure_cloudinary():
     api_secret = os.getenv("CLOUDINARY_API_SECRET")
 
     if not all([cloud_name, api_key, api_secret]):
+        logger.error(
+            "Cloudinary configuration is incomplete. "
+            "Check CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY "
+            "and CLOUDINARY_API_SECRET."
+        )
         return False
 
     cloudinary.config(
@@ -78,21 +97,9 @@ def configure_cloudinary():
     return True
 
 
-# ==================================================
-# ALLOWED FILE TYPES
-# ==================================================
-
-ALLOWED_FILES = {
-    ".pdf": ("application/pdf", b"%PDF-"),
-    ".jpg": ("image/jpeg", b"\xff\xd8\xff"),
-    ".jpeg": ("image/jpeg", b"\xff\xd8\xff"),
-    ".png": ("image/png", b"\x89PNG\r\n\x1a\n"),
-}
-
-
-# ==================================================
+# ---------------------------------------------------------
 # CERTIFICATE RESPONSE
-# ==================================================
+# ---------------------------------------------------------
 
 def certificate_payload(item):
     return {
@@ -118,9 +125,9 @@ def certificate_payload(item):
     }
 
 
-# ==================================================
-# PROJECT ENDPOINTS
-# ==================================================
+# ---------------------------------------------------------
+# PROJECTS
+# ---------------------------------------------------------
 
 @router.get("/projects")
 def list_projects(
@@ -218,7 +225,9 @@ def update_project(
             detail="Project not found",
         )
 
-    for key, value in data.model_dump(exclude_unset=True).items():
+    for key, value in data.model_dump(
+        exclude_unset=True
+    ).items():
 
         if key in {"github_url", "demo_url"}:
             value = str(value) if value else None
@@ -275,9 +284,9 @@ def delete_project(
     return None
 
 
-# ==================================================
-# ACHIEVEMENT ENDPOINTS
-# ==================================================
+# ---------------------------------------------------------
+# ACHIEVEMENTS
+# ---------------------------------------------------------
 
 @router.get("/achievements")
 def list_achievements(
@@ -374,9 +383,9 @@ def delete_achievement(
     return None
 
 
-# ==================================================
-# CERTIFICATE LIST
-# ==================================================
+# ---------------------------------------------------------
+# LIST CERTIFICATES
+# ---------------------------------------------------------
 
 @router.get("/certificates")
 def list_certificates(
@@ -396,9 +405,9 @@ def list_certificates(
     ]
 
 
-# ==================================================
+# ---------------------------------------------------------
 # UPLOAD CERTIFICATE TO CLOUDINARY
-# ==================================================
+# ---------------------------------------------------------
 
 @router.post(
     "/certificates",
@@ -430,21 +439,15 @@ async def upload_certificate(
     if not allowed or file.content_type != allowed[0]:
         raise HTTPException(
             status_code=415,
-            detail="Only PDF, JPG and PNG files are accepted",
+            detail="Only PDF, JPG and PNG certificate files are accepted",
         )
 
     content = await file.read(MAX_UPLOAD_BYTES + 1)
 
-    if not content:
-        raise HTTPException(
-            status_code=400,
-            detail="Certificate file cannot be empty",
-        )
-
-    if len(content) > MAX_UPLOAD_BYTES:
+    if not content or len(content) > MAX_UPLOAD_BYTES:
         raise HTTPException(
             status_code=413,
-            detail="Certificate file must be no larger than 10 MB",
+            detail="Certificate file must be non-empty and no larger than 10 MB",
         )
 
     if not content.startswith(allowed[1]):
@@ -453,46 +456,35 @@ async def upload_certificate(
             detail="File content does not match its declared type",
         )
 
-    public_id = (
+    stored_public_id = (
         f"student_{user.id}/certificates/"
         f"{uuid.uuid4().hex}{extension}"
     )
 
+    # Upload to Cloudinary as an authenticated raw asset.
     try:
         upload_result = cloudinary.uploader.upload(
             content,
             resource_type="raw",
             type="authenticated",
-            public_id=public_id,
+            public_id=stored_public_id,
             overwrite=False,
         )
 
         stored_public_id = upload_result.get(
             "public_id",
-            public_id,
+            stored_public_id,
         )
 
-    except Exception as exc:
-        import traceback
+        logger.info(
+            "Certificate uploaded to Cloudinary. "
+            "Public ID: %s",
+            stored_public_id,
+        )
 
-        print(
-            "========== CLOUDINARY UPLOAD ERROR ==========",
-            flush=True,
-        )
-        print(
-            "Error type:",
-            type(exc).__name__,
-            flush=True,
-        )
-        print(
-            "Error message:",
-            str(exc),
-            flush=True,
-        )
-        traceback.print_exc()
-        print(
-            "==============================================",
-            flush=True,
+    except Exception:
+        logger.exception(
+            "CLOUDINARY CERTIFICATE UPLOAD ERROR"
         )
 
         raise HTTPException(
@@ -500,6 +492,7 @@ async def upload_certificate(
             detail="Certificate upload to cloud storage failed",
         )
 
+    # Save Cloudinary reference in the database.
     row = StudentCertificate(
         user_id=user.id,
         title=title.strip(),
@@ -508,7 +501,8 @@ async def upload_certificate(
         original_filename=original_name,
         stored_filename=stored_public_id,
         storage_path=(
-            CLOUDINARY_STORAGE_PREFIX + stored_public_id
+            CLOUDINARY_STORAGE_PREFIX
+            + stored_public_id
         ),
         content_type=allowed[0],
         file_size=len(content),
@@ -523,18 +517,20 @@ async def upload_certificate(
     except Exception:
         db.rollback()
 
+        logger.exception(
+            "Could not save certificate metadata"
+        )
+
+        # Remove uploaded asset if database saving fails.
         try:
             cloudinary.uploader.destroy(
                 stored_public_id,
                 resource_type="raw",
                 type="authenticated",
             )
-        except Exception as cleanup_exc:
-            print(
-                "Cloudinary cleanup error:",
-                type(cleanup_exc).__name__,
-                str(cleanup_exc),
-                flush=True,
+        except Exception:
+            logger.exception(
+                "Could not clean up Cloudinary asset"
             )
 
         raise HTTPException(
@@ -545,9 +541,9 @@ async def upload_certificate(
     return certificate_payload(row)
 
 
-# ==================================================
+# ---------------------------------------------------------
 # PREVIEW / DOWNLOAD CERTIFICATE
-# ==================================================
+# ---------------------------------------------------------
 
 @router.get("/certificates/{certificate_id}/file")
 def get_certificate_file(
@@ -572,7 +568,9 @@ def get_certificate_file(
         )
 
     # CLOUDINARY FILE
-    if row.storage_path.startswith(CLOUDINARY_STORAGE_PREFIX):
+    if row.storage_path.startswith(
+        CLOUDINARY_STORAGE_PREFIX
+    ):
 
         if not configure_cloudinary():
             raise HTTPException(
@@ -584,68 +582,47 @@ def get_certificate_file(
             len(CLOUDINARY_STORAGE_PREFIX):
         ]
 
-        # Raw Cloudinary public IDs contain the extension.
-        # Separate the extension for private_download_url.
-        file_format = Path(
-            row.original_filename
-        ).suffix.lstrip(".").lower()
-
-        download_public_id = public_id
-
-        if file_format and public_id.lower().endswith(
-            "." + file_format
-        ):
-            download_public_id = public_id[
-                :-(len(file_format) + 1)
-            ]
-
-        # Signed URL expires after five minutes.
-        expires_at = int(
-            datetime.now(timezone.utc).timestamp()
-        ) + 300
+        # IMPORTANT:
+        # Cloudinary expects a Unix timestamp in seconds.
+        # This URL will remain valid for 5 minutes.
+        expires_at = int(time.time()) + 300
 
         try:
-            signed_url = cloudinary.utils.private_download_url(
-                download_public_id,
-                file_format,
-                resource_type="raw",
-                type="authenticated",
-                expires_at=expires_at,
+            signed_url = (
+                cloudinary.utils.private_download_url(
+                    public_id,
+                    None,
+                    resource_type="raw",
+                    type="authenticated",
+                    expires_at=expires_at,
+                )
             )
 
-        except Exception as exc:
-            print(
-                "========== CLOUDINARY DOWNLOAD ERROR ==========",
-                flush=True,
+            logger.info(
+                "Generated Cloudinary preview URL "
+                "for certificate ID %s",
+                certificate_id,
             )
-            print(
-                "Error type:",
-                type(exc).__name__,
-                flush=True,
+
+            return RedirectResponse(
+                url=signed_url,
+                status_code=302,
             )
-            print(
-                "Error message:",
-                str(exc),
-                flush=True,
-            )
-            print(
-                "===============================================",
-                flush=True,
+
+        except Exception:
+            logger.exception(
+                "CLOUDINARY CERTIFICATE PREVIEW ERROR"
             )
 
             raise HTTPException(
                 status_code=502,
-                detail="Could not generate secure certificate URL",
+                detail="Could not generate certificate preview URL",
             )
 
-        return RedirectResponse(
-            url=signed_url,
-            status_code=302,
-        )
-
-    # BACKWARD COMPATIBILITY FOR OLD LOCAL FILES
+    # LEGACY LOCAL FILE SUPPORT
     try:
         path = Path(row.storage_path).resolve()
+
         upload_root = UPLOAD_ROOT.resolve()
 
         if (
@@ -668,15 +645,19 @@ def get_certificate_file(
         raise
 
     except Exception:
+        logger.exception(
+            "LOCAL CERTIFICATE PREVIEW ERROR"
+        )
+
         raise HTTPException(
-            status_code=404,
-            detail="Certificate file is unavailable",
+            status_code=500,
+            detail="Could not open certificate file",
         )
 
 
-# ==================================================
+# ---------------------------------------------------------
 # DELETE CERTIFICATE
-# ==================================================
+# ---------------------------------------------------------
 
 @router.delete(
     "/certificates/{certificate_id}",
@@ -703,7 +684,10 @@ def delete_certificate(
             detail="Certificate not found",
         )
 
-    if row.storage_path.startswith(CLOUDINARY_STORAGE_PREFIX):
+    # DELETE FROM CLOUDINARY
+    if row.storage_path.startswith(
+        CLOUDINARY_STORAGE_PREFIX
+    ):
 
         if not configure_cloudinary():
             raise HTTPException(
@@ -726,6 +710,11 @@ def delete_certificate(
                 "ok",
                 "not found",
             }:
+                logger.error(
+                    "Cloudinary deletion returned: %s",
+                    result,
+                )
+
                 raise HTTPException(
                     status_code=502,
                     detail="Could not delete certificate from cloud storage",
@@ -734,21 +723,18 @@ def delete_certificate(
         except HTTPException:
             raise
 
-        except Exception as exc:
-            print(
-                "Cloudinary deletion error:",
-                type(exc).__name__,
-                str(exc),
-                flush=True,
+        except Exception:
+            logger.exception(
+                "CLOUDINARY CERTIFICATE DELETE ERROR"
             )
 
             raise HTTPException(
                 status_code=502,
-                detail="Cloudinary certificate deletion failed",
+                detail="Could not delete certificate from cloud storage",
             )
 
+    # DELETE LEGACY LOCAL FILE
     else:
-        # Delete old locally stored certificate.
         try:
             path = Path(row.storage_path).resolve()
             upload_root = UPLOAD_ROOT.resolve()
@@ -760,12 +746,9 @@ def delete_certificate(
             ):
                 path.unlink(missing_ok=True)
 
-        except Exception as exc:
-            print(
-                "Local certificate deletion error:",
-                type(exc).__name__,
-                str(exc),
-                flush=True,
+        except Exception:
+            logger.exception(
+                "Could not delete legacy local certificate file"
             )
 
             raise HTTPException(
@@ -779,9 +762,9 @@ def delete_certificate(
     return None
 
 
-# ==================================================
-# PORTFOLIO ENDPOINT
-# ==================================================
+# ---------------------------------------------------------
+# OWN PORTFOLIO
+# ---------------------------------------------------------
 
 @router.get("/portfolio")
 def get_own_portfolio(
