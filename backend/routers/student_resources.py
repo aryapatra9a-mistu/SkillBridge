@@ -1,7 +1,7 @@
 
 import os
 import uuid
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import cloudinary
@@ -459,13 +459,11 @@ async def upload_certificate(
             detail="File content does not match its declared type",
         )
 
-    # Unique Cloudinary public ID.
     public_id = (
         f"student_{user.id}/certificates/"
         f"{uuid.uuid4().hex}{extension}"
     )
 
-    # Upload as an authenticated raw asset.
     try:
         upload_result = cloudinary.uploader.upload(
             content,
@@ -508,7 +506,6 @@ async def upload_certificate(
             detail="Certificate upload to cloud storage failed",
         )
 
-    # Save certificate metadata in the database.
     row = StudentCertificate(
         user_id=user.id,
         title=title.strip(),
@@ -532,7 +529,6 @@ async def upload_certificate(
     except Exception:
         db.rollback()
 
-        # Remove uploaded Cloudinary asset if DB save fails.
         try:
             cloudinary.uploader.destroy(
                 stored_public_id,
@@ -581,7 +577,6 @@ def get_certificate_file(
             detail="Certificate not found",
         )
 
-    # New Cloudinary-stored certificates.
     if row.storage_path.startswith(CLOUDINARY_STORAGE_PREFIX):
 
         if not configure_cloudinary():
@@ -595,10 +590,10 @@ def get_certificate_file(
         ]
 
         # Signed URL valid for five minutes.
-        expires_at = (
-            datetime.now(timezone.utc)
-            + timedelta(minutes=5)
-        )
+        # Cloudinary expects expires_at as Unix timestamp seconds.
+        expires_at = int(
+            datetime.now(timezone.utc).timestamp()
+        ) + 300
 
         try:
             signed_url = cloudinary.utils.private_download_url(
@@ -687,7 +682,6 @@ def delete_certificate(
             detail="Certificate not found",
         )
 
-    # Delete Cloudinary asset.
     if row.storage_path.startswith(CLOUDINARY_STORAGE_PREFIX):
 
         if not configure_cloudinary():
@@ -729,7 +723,6 @@ def delete_certificate(
                 detail="Cloudinary certificate deletion failed",
             )
 
-    # Delete old locally stored certificate.
     else:
         try:
             path = Path(row.storage_path).resolve()
